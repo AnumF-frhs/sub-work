@@ -1,4 +1,5 @@
 //#1 Asynchronous JS
+//*notes*
 //Async JS
 //governs how we perform tasks which takes some time to complete.
 //ex: getting data from a database
@@ -13,26 +14,64 @@
 
 //single threaded language
 
-console.log(1);
-console.log(2);
+// console.log(1);
+// console.log(2);
 
 
-setTimeout(() => {
+// setTimeout(() => {
 
-console.log('callback function fired');
-}, 2000);
+// console.log('callback function fired');
+// }, 2000);
 
-//will start when the file runs, wait 2 seconds, and then finish later
-// by firing the callback function
-
-
-console.log(3);
-console.log(4);
+// //will start when the file runs, wait 2 seconds, and then finish later
+// // by firing the callback function
 
 
+// console.log(3);
+// console.log(4);
+
+//DONE!
 
 
 //#2 HTTP Requests
+
+//*notes*
+//used to get data from another server
+//we make requests to api endpoints
+//ex of api: spotify!
+
+//json placeholder website gives examples of apis
+//mdn web docs website
+
+
+const request = new XMLHttpRequest();
+//request sent to browwser to get data
+
+request.addEventListener('readystatechange', () => {
+    // console.log(request.readyState);
+    if (request.readyState === 4) {
+        console.log(request.responseText);
+        //should look like a giant array in the console!
+    }
+})
+
+request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+request.send(); //sends request to the server
+
+//takes 2 argument/ 1st one is a strong ('GET') --> request we want to make
+//2nd one is the endpoint where we want to get data from. ('url')
+
+//DONE!
+
+//#3 Status Codes
+
+
+
+
+
+
+
+
 
 
 
