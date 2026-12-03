@@ -66,29 +66,81 @@
 //#3 Status Codes
 //this video is a continuation of #2!
 
-const request = new XMLHttpRequest();
-//request sent to browwser to get data
+// const request = new XMLHttpRequest();
+// //request sent to browwser to get data
+
+// request.addEventListener('readystatechange', () => {
+//     // console.log(request.readyState);
+//     if (request.readyState === 4 && request.status === 200) { 
+//         console.log(request.responseText);
+//         //should look like a giant array in the console!
+//     } else if(request.readyState === 4) {
+//         console.log('Could not fetch the data'); //:(
+
+//     }
+// })
+
+// request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+// //if endpoint is wrong, request will come back as an error code. (no access to response) -->404 error!
+// request.send(); //sends request to the server
+
+//~ 100-200 status codes : success
+//~ 400-500 status codes: error
+//DONE!
+
+//#3 Callback Functions
+
+const getTodos = () => {
+
+    //getTodos is our function
+
+    const request = new XMLHttpRequest();
 
 request.addEventListener('readystatechange', () => {
-    // console.log(request.readyState);
+
     if (request.readyState === 4 && request.status === 200) { 
-        console.log(request.responseText);
-        //should look like a giant array in the console!
+        callback(undefined, request.responseText);
+        //data = responseText
+     
     } else if(request.readyState === 4) {
-        console.log('Could not fetch the data'); //:(
+       callback('could not fetch data', undefined);
+       //callback replaces the console.log
 
     }
 })
 
+
+
+
+
 request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
-//if endpoint is wrong, request will come back as an error code. (no access to response) -->404 error!
-request.send(); //sends request to the server
+request.send(); 
 
-//~ 100-200 status codes : success
-
-//~ 400-500 status codes: error
+}
 
 
+console.log(1);
+console.log(2);
+
+getTodos((err, data) => { //first argument is error, second is data
+console.log('callback fired');
+//even if we have an error, callback will still be fired.
+if (err) {
+    console.log(err);
+} else {
+    console.log(data);
+}
+
+
+
+
+
+});
+//start process and then finish later (at the end/bottom of console);
+console.log(3);
+console.log(4);
+
+//DONE!
 
 
 
