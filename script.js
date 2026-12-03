@@ -44,19 +44,19 @@
 //mdn web docs website
 
 
-const request = new XMLHttpRequest();
-//request sent to browwser to get data
+// const request = new XMLHttpRequest();
+// //request sent to browwser to get data
 
-request.addEventListener('readystatechange', () => {
-    // console.log(request.readyState);
-    if (request.readyState === 4) {
-        console.log(request.responseText);
-        //should look like a giant array in the console!
-    }
-})
+// request.addEventListener('readystatechange', () => {
+//     // console.log(request.readyState);
+//     if (request.readyState === 4) {
+//         console.log(request.responseText);
+//         //should look like a giant array in the console!
+//     }
+// })
 
-request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
-request.send(); //sends request to the server
+// request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+// request.send(); //sends request to the server
 
 //takes 2 argument/ 1st one is a strong ('GET') --> request we want to make
 //2nd one is the endpoint where we want to get data from. ('url')
@@ -64,6 +64,31 @@ request.send(); //sends request to the server
 //DONE!
 
 //#3 Status Codes
+//this video is a continuation of #2!
+
+const request = new XMLHttpRequest();
+//request sent to browwser to get data
+
+request.addEventListener('readystatechange', () => {
+    // console.log(request.readyState);
+    if (request.readyState === 4 && request.status === 200) { 
+        console.log(request.responseText);
+        //should look like a giant array in the console!
+    } else if(request.readyState === 4) {
+        console.log('Could not fetch the data'); //:(
+
+    }
+})
+
+request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+//if endpoint is wrong, request will come back as an error code. (no access to response) -->404 error!
+request.send(); //sends request to the server
+
+//~ 100-200 status codes : success
+
+//~ 400-500 status codes: error
+
+
 
 
 
