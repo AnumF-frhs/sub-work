@@ -88,7 +88,66 @@
 //~ 400-500 status codes: error
 //DONE!
 
-//#3 Callback Functions
+//#4 Callback Functions
+
+
+// const getTodos = () => {
+
+//     //getTodos is our function
+
+//     const request = new XMLHttpRequest();
+
+// request.addEventListener('readystatechange', () => {
+
+//     if (request.readyState === 4 && request.status === 200) { 
+//         callback(undefined, request.responseText);
+//         //data = responseText
+     
+//     } else if(request.readyState === 4) {
+//        callback('could not fetch data', undefined);
+//        //callback replaces the console.log
+
+//     }
+// })
+
+
+
+
+
+// request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+// request.send(); 
+
+// }
+
+
+// console.log(1);
+// console.log(2);
+
+// getTodos((err, data) => { //first argument is error, second is data
+// console.log('callback fired');
+// //even if we have an error, callback will still be fired.
+// if (err) {
+//     console.log(err);
+// } else {
+//     console.log(data);
+// }
+//callback is the response, what shows 
+
+
+
+
+// });
+// //start process and then finish later (at the end/bottom of console);
+// console.log(3);
+// console.log(4);
+
+//DONE!
+
+//#5 Using JSON Data
+
+//JSON looks like an array of strings in the console.
+//strings that look like JS objects
+
 
 const getTodos = () => {
 
@@ -99,13 +158,13 @@ const getTodos = () => {
 request.addEventListener('readystatechange', () => {
 
     if (request.readyState === 4 && request.status === 200) { 
-        callback(undefined, request.responseText);
-        //data = responseText
+        const data = JSON.parse(request.responseText) //takes adjacent string and then convert string it into JS objects that can be easily used.
+        //data turns into array
+        callback(undefined, data); 
      
     } else if(request.readyState === 4) {
        callback('could not fetch data', undefined);
-       //callback replaces the console.log
-
+  
     }
 })
 
@@ -113,7 +172,7 @@ request.addEventListener('readystatechange', () => {
 
 
 
-request.open('GET', 'https://jsonplaceholder.typicode.com/todos/')
+request.open('GET', 'todos.json') //now we see json in the console!
 request.send(); 
 
 }
@@ -122,13 +181,13 @@ request.send();
 console.log(1);
 console.log(2);
 
-getTodos((err, data) => { //first argument is error, second is data
+getTodos((err, data) => { 
 console.log('callback fired');
-//even if we have an error, callback will still be fired.
+
 if (err) {
     console.log(err);
 } else {
-    console.log(data);
+    console.log(data); //array of JS objects in the console...
 }
 
 
@@ -136,11 +195,8 @@ if (err) {
 
 
 });
-//start process and then finish later (at the end/bottom of console);
-console.log(3);
-console.log(4);
 
-//DONE!
+//all keys have to go in double quotes in json files!!!!!
 
 
 
